@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alpha Ultimate Ltd - Expense Form</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-auth.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="./assets/ALPHA LOGO SQUIRE.png" alt="Alpha Ultimate Ltd Logo" />
+            <div class="headings">
+                <h1>Alpha Ultimate Ltd.</h1>
+                <h2>Expenses Recording Form</h2>
+            </div>
+        </div>
+
+        <div id="loader" class="loader" style="display:none;"></div>
+        <div id="message"></div>
+
+        <form id="expenseForm">
+            <fieldset>
+                <legend>Employee Details</legend>
+                <div class="form-grid">
+                    <div>
+                        <label for="submitterEmail">Employee Email</label>
+                        <input type="email" id="submitterEmail" required readonly />
+                    </div>
+                    <div>
+                        <label for="submitterName">Employee Name</label>
+                        <input type="text" id="submitterName" required readonly />
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Expense Details</legend>
+                <div class="form-grid">
+                    <div>
+                        <label for="department">Department / Project</label>
+                        <input type="text" id="department" required />
+                    </div>
+                    <div>
+                        <label for="expenseDate">Date of Expense</label>
+                        <input type="date" id="expenseDate" required />
+                    </div>
+                    <div>
+                        <label for="category">Expense Category</label>
+                        <select id="category" required onchange="toggleCustomCategory()">
+                            <option value="">Select Category...</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Meals & Entertainment">Meals & Entertainment</option>
+                            <option value="Office Supplies">Office Supplies</option>
+                            <option value="IT Equipment">IT Equipment</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <input type="text" id="customCategory" style="display:none;" placeholder="Specify 'Other' Category" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Expense Items</legend>
+                <div id="expenseItemsTable">
+                     </div>
+                <button type="button" id="addRowBtn" class="secondary-btn">+ Add Item</button>
+            </fieldset>
+
+            <fieldset>
+                <legend>Total & Payment</legend>
+                <div class="form-grid">
+                    <div>
+                        <label for="totalAmount">Total Amount (SAR)</label>
+                        <input type="text" id="totalAmount" readonly required placeholder="0.00" />
+                    </div>
+                    <div>
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select Method...</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Company Card">Company Card</option>
+                            <option value="Personal Card (Reimbursement)">Personal Card (Reimbursement)</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+             <fieldset>
+                <legend>For Admin Use Only</legend>
+                <label for="adminPass">Admin Password</label>
+                <input type="password" id="adminPass" placeholder="Enter password to unlock admin options" />
+                <div id="adminPanel" style="display:none;">
+                    <hr>
+                    <p><strong>Admin Approval Status:</strong></p>
+                    <select id="adminApproval">
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Flagged for Review">Flagged for Review</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <button class="submit-btn" type="submit">Submit Expense Report</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

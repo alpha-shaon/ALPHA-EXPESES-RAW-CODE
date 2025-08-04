@@ -1,0 +1,238 @@
+:root {
+    --primary-bg: #1a1a2e;
+    --secondary-bg: #161625;
+    --input-bg: #2a2a4a;
+    --text-color: #f0f0f0;
+    --border-color: #434366;
+    --primary-accent: #8A2BE2; /* BlueViolet */
+    --secondary-accent: #FF8C00; /* DarkOrange */
+    --danger-color: #e74c3c;
+    --success-color: #2ecc71;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: var(--secondary-bg);
+    padding: 20px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* This centers the content */
+    text-align: center; /* This centers the text */
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap; /* Allows header items to wrap on small screens */
+}
+
+.header img {
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid var(--secondary-accent);
+}
+
+.header .headings h1 {
+    margin: 0;
+    font-size: 2.2em;
+    color: white;
+    font-weight: 700;
+}
+
+.header .headings h2 {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--secondary-accent);
+    font-weight: 400;
+}
+
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+legend {
+    color: var(--primary-accent);
+    font-weight: 600;
+    font-size: 1.1em;
+    padding: 0 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #c0c0d0;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--input-bg);
+    color: var(--text-color);
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: all 0.2s ease-in-out;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.3);
+}
+
+input[readonly] {
+    background-color: #252538;
+    cursor: not-allowed;
+    color: #aaa;
+}
+
+.submit-btn, .secondary-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn {
+    background: linear-gradient(90deg, var(--secondary-accent), var(--primary-accent));
+    color: white;
+    margin-top: 20px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.secondary-btn {
+    background-color: var(--input-bg);
+    color: var(--secondary-accent);
+    border: 1px solid var(--secondary-accent);
+    width: auto;
+    padding: 10px 20px;
+    font-size: 1em;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: 2fr 3fr 0.5fr 1fr 1fr 1.5fr 0.5fr;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.item-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.item-row input, .item-row select { margin: 0; }
+
+.delete-btn {
+    background: transparent;
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+    cursor: pointer;
+    padding: 8px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    line-height: 1;
+}
+
+/* New styles for custom file upload button */
+.file-upload-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+    border: 1px solid var(--primary-accent);
+    border-radius: 6px;
+    background-color: var(--input-bg);
+    color: var(--primary-accent);
+    text-align: center;
+    padding: 10px;
+    cursor: pointer;
+}
+.file-upload-wrapper:hover {
+    background-color: #3e3e6a;
+}
+.file-upload-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.file-upload-wrapper span {
+    font-size: 0.9em;
+}
+
+#message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-align: center;
+    display: none;
+    font-weight: bold;
+}
+#message.success { background-color: var(--success-color); display: block; }
+#message.error { background-color: var(--danger-color); display: block; }
+
+.loader {
+    margin: 20px auto;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--primary-accent);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .item-row { grid-template-columns: 1fr; }
+    .item-row > input::placeholder { font-size: 0.9em; }
+}
